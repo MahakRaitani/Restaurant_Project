@@ -1,0 +1,47 @@
+{% extends 'restaurant_app/base.html' %}
+{% load static %}
+
+{% block title %}About Us | Golden Bites{% endblock %}
+
+{% block content %}
+
+<section class="about-hero text-center py-5" id="about">
+  <h1>About scroll Golden Bites</h1>
+  <p class="lead">A luxury dining experience crafted with passion.</p>
+</section>
+
+<section class="container py-5">
+
+  <div class="row g-4">
+
+    <!-- Jumbotron 1 -->
+    <div class="col-lg-4">
+      <div class="p-4 shadow rounded bg-light">
+        <h4>Our Story</h4>
+        <p>Established with a vision to bring exquisite cuisine to life...</p>
+        <a href="{% url 'about_details' %}" class="btn btn-outline-dark">Read More</a>
+      </div>
+    </div>
+
+    <!-- Jumbotron 2 -->
+    <div class="col-lg-4">
+      <div class="p-4 shadow rounded bg-light">
+        <h4>Book Through Call</h4>
+        <p><strong>+80 (400) 123 4567</strong></p>
+        <a href="tel:+804001234567" class="btn btn-secondary">Call Now</a>
+      </div>
+    </div>
+
+    <!-- Jumbotron 3 -->
+    <div class="col-lg-4">
+      <div class="p-4 shadow rounded bg-light">
+        <h4>Why Golden Bites?</h4>
+        <p>Luxury atmosphere, world-class chefs & premium ingredients.</p>
+        <a href="{% url 'about_details' %}" class="btn btn-outline-dark">Learn More</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

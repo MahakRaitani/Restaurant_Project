@@ -1,0 +1,176 @@
+{% extends 'restaurant_app/base.html' %}
+{% load static %}
+
+{% block title %}Golden Bites - Booking{% endblock %}
+
+{% block content %}
+<section class="reservation-section">
+  <div class="reservation-container">
+
+    <!-- LEFT SIDE FORM -->
+    <form id="reservationForm" class="reservation-form bg-black-10 form-left" method="POST">
+      {% csrf_token %}
+
+      <h2 class="res-headline-1 text-center text-white">Online Reservation</h2>
+      <p class="res-sub">Confirm your booking by filling in your details</p>
+
+      <!-- FULL NAME + PHONE -->
+      <div class="input-row">
+        <div class="input-icon-box">
+          <input type="text" name="name" placeholder="Full Name" class="res-input" required>
+        </div>
+        <div class="input-icon-box">
+          <input type="tel" name="phone" placeholder="Phone Number" class="res-input" required>
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="input-row">
+        <div class="input-icon-box">
+          <ion-icon name="mail-outline"></ion-icon>
+          <input type="email" name="email" placeholder="Email Address" class="res-input" required>
+        </div>
+      </div>
+
+      <!-- PERSON + DATE + TIME -->
+      <div class="input-row three-cols">
+        <!-- PERSON -->
+        <div class="input-icon-box">
+          <ion-icon name="person-outline"></ion-icon>
+          <select name="person" class="res-input">
+            <option disabled selected>Person</option>
+            <option>1 Person</option>
+            <option>2 Person</option>
+            <option>3 Person</option>
+            <option>4 Person</option>
+            <option>5 Person</option>
+            <option>6 Person</option>
+            <option>7 Person</option>
+          </select>
+          <ion-icon class="chevron" name="chevron-down-outline"></ion-icon>
+        </div>
+
+        <!-- DATE -->
+        <div class="input-icon-box">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <input type="date" name="reservation_date" class="res-input" required>
+        </div>
+
+        <!-- TIME -->
+        <div class="input-icon-box">
+          <ion-icon name="time-outline"></ion-icon>
+          <select name="reservation_time" class="res-input">
+            <option disabled selected>Time</option>
+            <option>08:00 am</option>
+            <option>09:00 am</option>
+            <option>10:00 am</option>
+            <option>11:00 am</option>
+            <option>12:00 pm</option>
+            <option>01:00 pm</option>
+            <option>02:00 pm</option>
+            <option>03:00 pm</option>
+            <option>04:00 pm</option>
+            <option>05:00 pm</option>
+            <option>06:00 pm</option>
+            <option>07:00 pm</option>
+            <option>08:00 pm</option>
+            <option>09:00 pm</option>
+            <option>10:00 pm</option>
+          </select>
+          <ion-icon class="chevron" name="chevron-down-outline"></ion-icon>
+        </div>
+      </div>
+
+      <!-- SPECIAL REQUEST -->
+      <div class="input-icon-box textarea-box">
+        <ion-icon name="chatbox-outline"></ion-icon>
+        <textarea name="special_request" placeholder="Special Request" class="res-input textarea-input"></textarea>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <button type="submit" class="btn-submit" id="confirmBookingBtn">
+          Confirm Booking
+      </button>
+
+      <!-- IMAGES --> <img src="https://restaurantindia.s3.ap-south-1.amazonaws.com/s3fs-public/content10193.jpg" class="confirm-img" alt="Restaurant Image"> <img src="https://static4.depositphotos.com/1009905/317/i/450/depositphotos_3177492-Interior-night-restaurant.jpg" alt="Restaurant Image">
+
+     
+    </form>
+
+    <!-- RIGHT SIDE INFO & Images -->
+    <div class="reservation-info">
+      <div class="contact-box text-center form-right" style="background-image: url('{% static 'images/form-pattern.png' %}')">
+        <ion-icon name="call-outline"></ion-icon>
+        <h2 class="headline-1">Contact Us</h2>
+        <p class="contact-label">Booking Request</p>
+        <a href="tel:+88123123456" class="body-1 contact-number hover-underline link">+88-123-123456</a>
+        <div class="separator"></div>
+        <p class="contact-label">Location</p>
+        <address class="body-4">
+          Restaurant St, Delicious City,<br>
+          London 9578, UK
+        </address>
+        <p class="contact-label">Lunch Time</p>
+        <p class="body-4">Mon – Sun<br>11:00 am – 2:30 pm</p>
+        <p class="contact-label">Dinner Time</p>
+        <p class="body-4">Mon – Sun<br>05:00 pm – 10:00 pm</p>
+      </div>
+
+      <div class="confirmation-box">
+        <h3>Book with Confidence</h3>
+        <p>Your table will be reserved immediately after confirmation.</p>
+        <ul>
+          <li>Premium Dining Experience</li>
+          <li>Luxurious Ambience</li>
+          <li>Fresh & Authentic Cuisine</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JS: Popover + AJAX Submission -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("reservationForm");
+    const submitBtn = document.getElementById("confirmBookingBtn");
+
+    const popover = new bootstrap.Popover(submitBtn, {
+        title: "Booking Confirmed!",
+        content: "Your booking has been successfully submitted.",
+        placement: "left",
+        trigger: "manual"
+    });
+
+    submitBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const formData = new FormData(form);
+
+        fetch("{% url 'reservation_submit' %}", {
+            method: "POST",
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.status === "success"){
+                popover.show();
+                setTimeout(() => popover.hide(), 3000);
+                form.reset();
+            } else {
+                alert("Something went wrong. Please try again.");
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    });
+});
+</script>
+{% endblock %}

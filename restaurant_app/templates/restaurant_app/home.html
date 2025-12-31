@@ -1,0 +1,558 @@
+{% extends 'restaurant_app/base.html' %}
+{% load static %}
+
+{% block title %}Golden Bites - Home{% endblock %}
+
+{% block content %}
+
+<main>
+
+<!-- ======================= HOME SECTION ===================== -->
+<section id="home" class="hero">
+  <div id="carouselExample" class="carousel slide carousel-fade" data-bs-ride="false">
+
+    <div class="carousel-inner">
+
+      <!-- SLIDE 1 -->
+      <div class="carousel-item active">
+        <video class="carousel-video" muted playsinline preload="metadata">
+          <source src="https://cdn.pixabay.com/video/2022/12/15/143100-781982612_large.mp4">
+        </video>
+
+        <div class="carousel-caption hero-caption">
+          <span class="hero-subtitle slider-reveal">Traditional & Hygienic</span>
+
+          <h1 class="hero-title slider-reveal" >
+            For the love of <br>
+            <span>delicious food</span>
+          </h1>
+
+          <p class="hero-text slider-reveal">
+            Come with family & feel the joy of mouthwatering food
+          </p>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="carousel-item">
+        <video class="carousel-video" muted playsinline preload="metadata">
+          <source src="https://cdn.pixabay.com/video/2021/04/14/71119-537976857_large.mp4">
+        </video>
+
+        <div class="carousel-caption hero-caption">
+          <span class="hero-subtitle slider-reveal">Delightful Experience</span>
+
+          <h1 class="hero-title slider-reveal">
+            Flavors Inspired <br>
+            <span>by the Seasons</span>
+          </h1>
+
+          <p class="hero-text slider-reveal">
+            Come with family & feel the joy of mouthwatering food
+          </p>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="carousel-item">
+        <video class="carousel-video" muted playsinline preload="metadata">
+          <source src="https://cdn.pixabay.com/video/2024/02/06/199545-910530517_tiny.mp4">
+        </video>
+
+     <div class="carousel-caption hero-caption">
+
+          <span class="hero-subtitle slider-reveal">Amazing & Delicious</span>
+<h1 class="hero-title slider-reveal">
+  Royal Taste<br>
+  <span>Made With Love</span>
+</h1>
+
+
+          <p class="hero-text slider-reveal">
+            Come with family & feel the joy of mouthwatering food
+          </p>
+        </div>
+      </div>
+
+
+       <!-- SLIDE 4 -->
+      <div class="carousel-item">
+        <video class="carousel-video" muted playsinline preload="metadata">
+          <source src="https://cdn.pixabay.com/video/2022/08/01/126334-735976704_tiny.mp4">
+        </video>
+
+     <div class="carousel-caption hero-caption">
+
+          <span class="hero-subtitle slider-reveal">Signature Flavours</span>
+<h1 class="hero-title slider-reveal">
+ Flavours Unite<br>
+  <span>on Every Plate</span>
+</h1>
+
+
+          <p class="hero-text slider-reveal">
+            Bring your loved ones together over unforgettable meals
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- ========================================================= -->
+  <!-- ======================= ABOUT SECTION ==================== -->
+  <!-- ========================================================= -->
+  <section id="about" class="about-section py-5">
+    <div class="container">
+
+      <!-- Hero Wrapper -->
+      <div class="hero-wrapper text-center text-white rounded-4 shadow p-5">
+
+        <!-- Badge Image -->
+        <div class="abs-img abs-img-2 has-before">
+          <img src="{% static 'images/badge-2.png' %}" width="173" height="173" loading="lazy" alt="">
+        </div>
+
+        <!-- Main Text -->
+        <h2 class="text-uppercase text-warning mb-2">Our Story</h2>
+        <h1 class="display-4 fw-bold">Every Flavor Tells a Story</h1>
+        <p class="lead mb-4">
+          At <strong>Golden Bites</strong>, every dish holds a journey of taste.
+          Fresh ingredients, handcrafted recipes, and flavors inspired by tradition
+          come together to create a dining experience you’ll never forget.
+        </p>
+
+        <p class="fw-bold fs-4">Book Through Call</p>
+        <a href="tel:+804001234567" class="fs-3 fw-bold d-block text-warning mb-4">
+          +80 (400) 123 4567
+        </a>
+
+        <!-- Read More -->
+        <a href="{% url 'about_details' %}" class="btn btn-warning btn-lg px-4 mb-5">Read More</a>
+
+        <!-- 6 Feature Cards -->
+        <div class="container mt-5">
+          <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-md-4">
+              <div class="small-card fresh-card shadow-sm rounded-4 p-3 text-white">
+                <div class="card-overlay">
+                  <h5>Fresh Ingredients</h5>
+                  <p class="small">Premium produce & spices, hand-picked daily.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+              <div class="small-card beverage-card shadow-sm rounded-4 p-3 text-white">
+                <div class="card-overlay">
+                  <h5>Exclusive Beverages</h5>
+                  <p class="small">Freshly brewed coffees, artisanal teas, and signature cocktails.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+              <div class="small-card room-card shadow-sm rounded-4 p-3 text-white">
+                <div class="card-overlay">
+                  <h5>Warm Ambience</h5>
+                  <p class="small">A cozy, elegant environment perfect for families.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-4">
+              <div class="small-card dessert-card shadow-sm rounded-4 p-3 text-white">
+                <div class="card-overlay">
+                  <h5>Desserts You'll Love</h5>
+                  <p class="small">Sweet delights crafted to perfection.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-md-4">
+              <div class="small-card chef-card shadow-sm rounded-4 p-3 text-white">
+                <div class="card-overlay">
+                  <h5>Our Master Chefs</h5>
+                  <p class="small">Master chefs blend tradition and innovation in every dish.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-md-4">
+              <div class="small-card hygiene-card shadow-sm rounded-4 p-3 text-white">
+                <div class="card-overlay">
+                  <h5>Hygiene & Safety</h5>
+                  <p class="small">We maintain the highest standards of hygiene and safety.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Decorative Shapes -->
+      <img src="{% static 'images/shape-4.png' %}" width="179" height="359" class="shape shape-1">
+      <img src="{% static 'images/shape-9.png' %}" width="351" height="462" class="shape shape-2">
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================= -->
+  <!-- ======================== MENU SECTION ==================== -->
+  <!-- ========================================================= -->
+  <section class="section menu" aria-label="menu-label" id="menu">
+    <div class="container">
+
+      <!-- Heading -->
+      <p class="section-subtitle headline-2 text-center label-1 mt-3">Special Selection</p>
+      <h2 class="headline-1 section-title text-center">Delicious Menu</h2>
+
+      <!-- Menu Items Grid -->
+      <ul class="grid-list" id="menu_list">
+
+        <!-- === Item 1 === -->
+        <li>
+          <div class="menu-card hover:card">
+            <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+              <img src="{% static 'images/menu-1.png' %}" width="100" height="100" loading="lazy" alt="Greek Salad"
+                class="img-cover">
+            </figure>
+
+            <div>
+              <div class="title-wrapper">
+                <h3 class="title-3"><a href="#" class="card-title">Greek Salad</a></h3>
+                <span class="badge label-1">Seasonal</span>
+                <span class="span title-2">₹250</span>
+              </div>
+              <p class="card-text label-1">Tomatoes, green bell pepper, sliced cucumber onion, olives, and feta
+                cheese.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- === Item 2 === -->
+        <li>
+          <div class="menu-card hover:card">
+            <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+              <img src="{% static 'images/menu-2.png' %}" width="100" height="100" loading="lazy" alt="Lasagne"
+                class="img-cover">
+            </figure>
+            <div>
+              <div class="title-wrapper">
+                <h3 class="title-3"><a href="#" class="card-title">Lasagne</a></h3>
+                <span class="span title-2">₹400</span>
+              </div>
+              <p class="card-text label-1">Vegetables, cheeses, ground meats, tomato sauce, seasonings and
+                spices</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- === Item 3 === -->
+        <li>
+          <div class="menu-card hover:card">
+            <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+              <img src="{% static 'images/menu-3.png' %}" width="100" height="100" loading="lazy"
+                alt="Butternut Pumpkin" class="img-cover">
+            </figure>
+            <div>
+              <div class="title-wrapper">
+                <h3 class="title-3"><a href="#" class="card-title">Butternut Pumpkin</a></h3>
+                <span class="span title-2">₹150</span>
+              </div>
+              <p class="card-text label-1">Typesetting industry lorem Lorem Ipsum is simply dummy text of the
+                priand.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- === Item 4 === -->
+        <li>
+          <div class="menu-card hover:card">
+            <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+              <img src="{% static 'images/menu-4.png' %}" width="100" height="100" loading="lazy" alt="Tokusen Wagyu"
+                class="img-cover">
+            </figure>
+            <div>
+              <div class="title-wrapper">
+                <h3 class="title-3"><a href="#" class="card-title">Tokusen Wagyu</a></h3>
+                <span class="badge label-1">New</span>
+                <span class="span title-2">₹390</span>
+              </div>
+              <p class="card-text label-1">Vegetables, cheeses, ground meats, tomato sauce, seasonings and
+                spices.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- === Item 5 === -->
+        <li>
+          <div class="menu-card hover:card">
+            <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+              <img src="{% static 'images/menu-5.png' %}" width="100" height="100" loading="lazy" alt="Olivas Rellenas"
+                class="img-cover">
+            </figure>
+            <div>
+              <div class="title-wrapper">
+                <h3 class="title-3"><a href="#" class="card-title">Olivas Rellenas</a></h3>
+                <span class="span title-2">₹250</span>
+              </div>
+              <p class="card-text label-1">Avocados with crab meat, red onion, crab salad stuffed red bell
+                pepper and green bell pepper.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- === Item 6 === -->
+        <li>
+          <div class="menu-card hover:card">
+            <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+              <img src="{% static 'images/menu-6.png' %}" width="100" height="100" loading="lazy" alt="Opu Fish"
+                class="img-cover">
+            </figure>
+            <div>
+              <div class="title-wrapper">
+                <h3 class="title-3"><a href="#" class="card-title">Opu Fish</a></h3>
+                <span class="span title-2">₹490</span>
+              </div>
+              <p class="card-text label-1">Vegetables, cheeses, ground meats, tomato sauce, seasonings and
+                spices</p>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- Menu Footer -->
+      <p class="menu-text text-center text-white">
+        During winter daily from <span class="span">7:00 pm</span> to <span class="span">9:00 pm</span>
+      </p>
+
+      <a href="{% url 'menu' %}" class="btn menu-btn">
+
+        <span class="text text-1">View All Menu</span>
+      </a>
+
+      <!-- Shapes -->
+      <img src="{% static 'images/shape-5.png' %}" width="921" height="1036" class="shape shape-2 move-anim">
+      <img src="{% static 'images/shape-6.png' %}" width="443" height="345" class="shape shape-3 move-anim">
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================= -->
+  <!-- =================== TESTIMONIAL SECTION ================= -->
+  <!-- ========================================================= -->
+  <section id="feedback" class="feedback-img section testi text-center py-5"
+    style="background-image:url('{% static 'images/testimonial-bg.jpg' %}');">
+
+    <div class="container position-relative">
+
+      <!-- Heading -->
+      <h2 class="mb-5">What Our Customers Say</h2>
+
+      <!-- Testimonial Carousel -->
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+
+          <!-- Testimonial 1 -->
+          <div class="carousel-item active">
+            <div class="d-flex flex-column align-items-center">
+              <div class="quote fs-1"><strong>”</strong></div>
+              <p class="text-white fw-light text-center mx-auto testimonial-text">
+                I wanted to thank you for inviting me down for that amazing dinner the other night.
+                The food was extraordinary.
+              </p>
+
+              <div class="profile mt-3 text-center">
+                <img src="{% static 'images/testi-avatar.jpg' %}" alt="Nikhil Nanda">
+                <p class="profile-name mt-1">Nikhil Nanda</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="carousel-item">
+            <div class="d-flex flex-column align-items-center">
+              <div class="quote fs-1"><strong>”</strong></div>
+
+              <p class="text-white fw-light text-center mx-auto testimonial-text" style="max-width:600px;">
+                The ambiance is perfect and the dishes are top-notch.
+                Highly recommended for family dinners!
+              </p>
+
+              <div class="profile mt-3 text-center">
+                <img src="https://nitf.ca/wp-content/uploads/2019/01/team-1-4-person-circle-p2-200-1.png"
+                  alt="Riya Sharma">
+                <p class="profile-name mt-1">Riya Sharma</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="carousel-item">
+            <div class="d-flex flex-column align-items-center">
+              <div class="quote fs-1"><strong>”</strong></div>
+
+              <p class="text-white fw-light text-center mx-auto testimonial-text" style="max-width:600px;">
+                Excellent service and delightful desserts.
+                Golden Bites is my favorite restaurant now!
+              </p>
+
+              <div class="profile mt-3 text-center">
+                <img
+                  src="https://us1.discourse-cdn.com/flex026/uploads/juce/original/2X/0/0449b1c0ac98240b37ca9071e2ec15939191b2d5.png"
+                  alt="Amit Verma">
+                <p class="profile-name mt-1">Amit Verma</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel Arrows -->
+        <button class="carousel-control-prev custom-arrow-btn" type="button" data-bs-target="#testimonialCarousel"
+          data-bs-slide="prev">
+          <span class="carousel-control-prev-icon custom-arrow"></span>
+        </button>
+
+        <button class="carousel-control-next custom-arrow-btn" type="button" data-bs-target="#testimonialCarousel"
+          data-bs-slide="next">
+          <span class="carousel-control-next-icon custom-arrow"></span>
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="event" style="background-color: var(--smoky-black-2); padding: 80px 0;">
+
+  <div class="container">
+
+
+      <!-- MAIN SECTION HEADING -->
+    <h1 class="text-center mb-5"
+        style="color: var(--gold-crayola); font-weight: 600; letter-spacing: 1px;">
+      Events & Celebrations
+      <div style="width: 80px; height: 3px; background: var(--gold-crayola); margin: 10px auto 0;"></div>
+    </h1>
+
+    <!-- Featurette 1 -->
+    <hr class="featurette-divider" style="color: var(--gold-crayola);">
+    <div class="row featurette align-items-center">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1" style="color: var(--gold-crayola);">
+          Celebrate Moments That Matter
+          <span style="color: var(--quick-silver);">In Timeless Style.</span>
+        </h2>
+        <p class="lead" style="color: var(--white);">
+          Elegant décor, curated multi-course menus, and a warm, luxurious ambience come together 
+          to create celebrations that feel personal, meaningful, and truly unforgettable. Whether it’s 
+          an intimate gathering or a grand event, we design every detail to perfection—ensuring your 
+          special day becomes a beautiful memory cherished forever.
+        </p>
+      </div>
+      <div class="col-md-5">
+        <img src="https://i.pinimg.com/736x/99/91/c2/9991c20d1b47768922bcf8bd0e3c3acf.jpg" 
+             class="img-fluid rounded shadow-lg" 
+             alt="Event Celebration" 
+             style="border: 2px solid var(--gold-crayola);">
+      </div>
+    </div>
+
+    <!-- Featurette 2 -->
+  
+    <div class="row featurette align-items-center">
+      <div class="col-md-7 order-md-2">
+        <h2 class="featurette-heading fw-normal lh-1" style="color: var(--gold-crayola);">
+          Your Event,  
+          <span  style="color: var(--quick-silver);">Our Expertise.</span>
+        </h2>
+        <p class="lead" style="color: var(--white);">
+          From themed parties to corporate gatherings, we tailor every experience with care.  
+          Our team ensures smooth execution, exceptional service, and a welcoming ambience designed 
+          to delight your guests. Expect handcrafted dishes, warm hospitality, and flawless coordination.
+        </p>
+      </div>
+      <div class="col-md-5 order-md-1">
+        <img src="https://i.pinimg.com/1200x/ca/95/77/ca95770fa620c045acd64a9cce22b66b.jpg" 
+             class="img-fluid rounded shadow-lg" 
+             alt="Party Setup" 
+             style="border: 2px solid var(--gold-crayola);">
+      </div>
+    </div>
+
+    <!-- Featurette 3 -->
+ 
+    <div class="row featurette align-items-center">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1" style="color: var(--gold-crayola);">
+          Unforgettable Experiences  
+          <span  style="color: var(--quick-silver);">Crafted with Love.</span>
+        </h2>
+        <p class="lead" style="color: var(--white);">
+          Whether it's birthdays, anniversaries, engagements, or family get-togethers –  
+          our space transforms your celebration into something magical. With gourmet food, 
+          atmospheric lighting, and premium comfort, we ensure your event feels nothing less 
+          than extraordinary.
+        </p>
+      </div>
+      <div class="col-md-5">
+        <img src="https://i.pinimg.com/1200x/a8/3e/aa/a83eaacccf505a70ae9aade65b25220f.jpg" 
+             class="img-fluid rounded shadow-lg" 
+             alt="Luxury Dining" 
+             style="border: 2px solid var(--gold-crayola);">
+      </div>
+    </div>
+
+<div class="text-center mt-5">
+  <a href="{% url 'booking' %}" class="event-btn">Book Us For Your Special Day</a>
+</div>
+
+
+  </div>
+
+</section>
+
+
+</main>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'restaurant_app/base.html' %}
+{% load static %}
+
+{% block title %}Menu | Golden Bites{% endblock %}
+{% block body_class %}menu-page{% endblock %}
+{% block header_class %}navbar-dark-theme{% endblock %}
+
+{% block content %}
+<ul id="menu_list1">
+
+  {% for item in menu_items %}
+  <li class="menu-card1">
+
+    <figure>
+      <img src="{{ item.image_url }}" alt="{{ item.name }}">
+    </figure>
+
+    <div class="menu-info">
+
+      <h3 class="item-name">{{ item.name }}</h3>
+      <p>{{ item.description|truncatechars:80 }}</p>
+
+      <div class="item-bottom">
+
+        <span class="price">₹{{ item.price }}</span>
+
+        <div class="qty-area">
+
+      <button class="add-btn" data-id="{{ item.id }}">
+  ADD
+</button>
+
+
+          <!-- QTY CONTROLS -->
+          <div class="qty-circle hide">
+            <button class="minus">−</button>
+            <span class="qty">1</span>
+            <button class="plus">+</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </li>
+  {% endfor %}
+
+</ul>
+
+<!-- FLOATING CART -->
+<div id="cart-icon">
+  <a href="{% url 'checkout' %}" class="btn btn-warning position-relative text-decoration-none">
+    🛒 Cart
+    <span class="cart-count badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+  </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'restaurant_app/base.html' %}
+{% load static %}
+
+{% block title %}Checkout - Golden Bites{% endblock %}
+
+{% block content %}
+
+{% block header_class %}checkout-navbar-dark-theme{% endblock %}
+
+<section class="checkout-section">
+    <div class="checkout-wrapper">
+
+        <!-- Customer & Delivery Details -->
+        <div class="checkout-card checkout-form">
+            <h3 class="section-title">⭐ 1. Customer & Delivery Details</h3>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label text-light">Full Name</label>
+                    <input type="text" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-light">Phone Number</label>
+                    <input type="text" class="form-control" placeholder="+91 98765 43210" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-light">Email</label>
+                <input type="email" class="form-control" placeholder="john.doe@example.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-light">Full Address</label>
+                <textarea class="form-control" rows="3" placeholder="Apartment, street name, city, zip code..." required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-light">Payment Method</label>
+                <select class="form-select" required>
+                    <option value="" disabled selected>Select payment method</option>
+                    <option>UPI</option>
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                    <option>Cash on Delivery</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Review Order -->
+        <div class="checkout-card">
+            <h3 class="section-title">🍽️ 2. Review Your Order</h3>
+            <div id="summary-items" style="color:var(--gold-crayola);"></div>
+
+            <div class="total-box">
+                Order Total: ₹<span id="summary-total">0.00</span>
+            </div>
+        </div>
+
+        <!-- Place Order -->
+        <div class="checkout-card text-center">
+            <h3 class="section-title">✅ 3. Confirm & Pay</h3>
+            <button id="place-order-btn" class="btn checkout-btn w-100" onclick="placeOrder()">
+    Place Order Now
+</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+function placeOrder() {
+    alert("🎉 Hello! Your order has been placed successfully.\n🚚 Delivery in 30 minutes.");
+    
+    localStorage.removeItem("restaurantCart");
+
+    setTimeout(() => {
+        window.location.href = "{% url 'home' %}";
+    }, 500);
+}
+</script>
+
+
+{% endblock %}

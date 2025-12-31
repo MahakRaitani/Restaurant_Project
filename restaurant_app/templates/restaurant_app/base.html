@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- META -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}Golden Bites - Taste The Luxury{% endblock %}</title>
+
+  <!-- FAVICON -->
+  <link rel="shortcut icon" href="{% static 'imgs/favicon.svg' %}">
+
+  <!-- BOOTSTRAP CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Sekuya&display=swap" rel="stylesheet">
+
+  <!-- CUSTOM CSS -->
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+
+<body id="top" class="{% block body_class %}{% endblock %}" style="background-color: var(--eerie-black-1);">
+
+<!-- ================= NAVBAR ================= -->
+<header class="header {% block header_class %}{% endblock %}">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <img src="{% static 'images/lg.png' %}" width="80">
+      </a>
+
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarScroll">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#menu">Menus</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+          <li class="nav-item"> <a class="nav-link position-relative" href="{% url 'home' %}#event"> Events & Party <sup class="sup">NEW</sup> </a> </li>
+        </ul>
+
+        <button class="btn border-warning text-white"
+                data-bs-toggle="modal" data-bs-target="#signupModal">
+          Sign Up
+        </button>
+
+        <a class="btn btn-success rounded-pill ms-2" href="{% url 'menu' %}">
+          Order Online
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= CONTENT ================= -->
+{% block content %}{% endblock %}
+
+
+
+<!-- ================= FOOTER ================= -->
+
+
+<footer class="footer-custom" style="background-image: url('{% static 'images/footer-bg.jpg' %}')">
+
+  <div class="footer-overlay">
+    <div class="container footer-layout">
+
+      <!-- ========== Footer Brand (Center) ========== -->
+      <div class="footer-brand has-before has-after">
+
+        <a href="#" class="logo">
+          <img src="{% static 'images/lg.png'%}" width="120" loading="lazy" alt="Golden Bites">
+        </a>
+
+        <address class="body-4">
+          Restaurant St, Delicious City, London 9578, UK
+        </address>
+
+        <a href="mailto:booking@goldenbites.com" class="body-4 contact-link">
+          booking@goldenbites.com
+        </a><br>
+
+        <a href="tel:+88123123456" class="body-4 contact-link">
+          Booking Request : +88-123-123456
+        </a>
+
+        <p class="body-4">Open : 09:00 am - 01:00 pm</p>
+
+        <p class="title-1">Get News & Offers</p>
+        <p class="label-1">
+          Subscribe us & Get <span class="span">25% Off.</span>
+        </p>
+
+        <br>
+       
+        <button type="button"
+        class="btn btn-primary rounded-pill px-3 mb-4"
+        data-bs-toggle="modal"
+        data-bs-target="#loginModal">
+  Login
+</button>
+
+
+      </div>
+
+      <!-- ========== Footer Navigation (Right Side) ========== -->
+      <ul class="nav footer-list">
+        <li><a href="{% url 'home' %}" class="label-2 footer-link hover-underline">Home</a></li>
+        <li><a href="{% url 'home' %}#menu" class="label-2 footer-link hover-underline">Menus</a></li>
+        <li><a href="{% url 'home' %}#about" class="label-2 footer-link hover-underline">About Us</a></li>
+        <li><a href="{% url 'booking' %}" class="label-2 footer-link hover-underline">Booking</a></li>
+        <li><a href="{% url 'contact' %}" class="label-2 footer-link hover-underline">Contact Us</a></li>
+       <li>
+  <a href="#" class="label-2 footer-link hover-underline"
+     data-bs-toggle="modal" data-bs-target="#feedbackModal">
+     Add Feedback
+  </a>
+</li>
+
+        
+      </ul>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom text-center mt-3">
+      <p id="copyright">
+        ©2025 Golden Bites | Made by
+        <a href="https://github.com/mahakraitani" target="_blank" id="link-footer">
+          mahakraitani
+        </a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ================= SIGNUP MODAL ================= -->
+<div class="modal fade signup-modal" id="signupModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <button type="button" class="btn-close btn-close-white ms-auto"
+              data-bs-dismiss="modal"></button>
+
+      <h2 class="signup-title">Create Account</h2>
+      <p class="signup-sub">Join Golden Bites</p>
+
+      <form id="signupForm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label>Name</label>
+          <input type="text" class="form-control" name="name" placeholder="Enter name" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" name="email" placeholder="Enter email" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" class="form-control" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="gold-btn">Sign Up</button>
+      </form>
+
+    <p class="bottom-text">
+  Already have an account?
+  <a href="#"
+     data-bs-toggle="modal"
+     data-bs-target="#loginModal"
+     data-bs-dismiss="modal">
+     Login
+  </a>
+</p>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= TOAST ================= -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="signupToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-body" id="signupToastBody"></div>
+  </div>
+</div>
+
+
+
+
+
+<!-- ================= FEEDBACK MODAL ================= -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+
+      <h4 class="mb-3">Add Your Feedback</h4>
+
+      <form id="feedbackForm" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="text" name="name" class="form-control mb-2"
+               placeholder="Your Name" required>
+
+        <textarea name="comment" class="form-control mb-2"
+                  placeholder="Your Feedback" required></textarea>
+
+        <input type="file" name="photo" class="form-control mb-3" required>
+
+        <button type="submit" class="btn btn-dark w-100">
+          Submit Feedback
+        </button>
+      </form>
+
+      <p id="feedbackMsg" class="text-success mt-2 d-none">
+        Thank you for your feedback!
+      </p>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content login-modal p-4">
+
+      <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+
+      <h3 class="text-center text-gold mb-3">Welcome Back</h3>
+   <p class="text-center text-soft mb-4">Login to Golden Bites</p>
+
+
+      <form id="loginForm">
+        {% csrf_token %}
+
+        <input type="text" name="username"
+               class="form-control mb-3 "
+               placeholder="Username" required>
+
+        <input type="password" name="password"
+               class="form-control mb-4"
+               placeholder="Password" required>
+
+        <button type="submit"
+                class="btn btn-gold w-100 rounded-pill">
+          Login
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= BACK TO TOP ================= -->
+<a href="#top" class="back-top-btn active">
+  <i class="bi bi-chevron-up"></i>
+</a>
+
+<!-- ================= SCRIPTS ================= -->
+
+<!-- Bootstrap JS (ONLY ONCE) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<script src="{% static 'js/script1.js' %}"></script>
+<script>
+  let lastScrollTop = 0;
+  const header = document.querySelector(".header");
+
+  window.addEventListener("scroll", () => {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (scrollTop > lastScrollTop && scrollTop > 100) {
+    
+      header.classList.add("hide");
+      header.classList.remove("show");
+    } else {
+     
+      header.classList.remove("hide");
+      header.classList.add("show");
+    }
+
+    lastScrollTop = scrollTop;
+  });
+
+
+
+  document.getElementById("feedbackForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let formData = new FormData(this);
+
+  fetch("{% url 'feedback' %}", {
+    method: "POST",
+    headers: {
+      "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+    },
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.status === "success"){
+      document.getElementById("feedbackMsg").classList.remove("d-none");
+      this.reset();
+
+      setTimeout(() => {
+        let modal = bootstrap.Modal.getInstance(
+          document.getElementById('feedbackModal')
+        );
+        modal.hide();
+      }, 1500);
+    }
+  });
+});
+
+
+
+
+ document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let formData = new FormData(this);
+
+  fetch("{% url 'signup' %}", {
+    method: "POST",
+    headers: {
+      "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+    },
+    body: formData
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+          signupForm.reset();
+           document.getElementById("signupToastBody").innerText = data.message;
+          new bootstrap.Toast(
+            document.getElementById("signupToast")
+          ).show();
+        } else {
+          alert(data.message || "Signup failed");
+        }
+      })
+      .catch(err => console.error("Signup Error:", err));
+});
+
+
+</script>
+</body>
+</html>
